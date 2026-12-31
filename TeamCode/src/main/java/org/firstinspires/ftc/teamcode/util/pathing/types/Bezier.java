@@ -42,7 +42,7 @@ public class Bezier {
     }
 
     private int getIndex(double t) {
-        return (int) Math.round(t * t_step);
+        return (int) Math.round(t / t_step);
     }
 
     public Point get(double t) {
@@ -50,13 +50,18 @@ public class Bezier {
     }
 
     public double dist_to_t(double dist) {
-        for (double t = 0.0; t < 1.0 - t_step; t += t_step) {
-            int i = getIndex(t);
-            if (dist > distance[i] && dist < distance[i]) {
-                return t;
+        if (dist <= 0) return 0.0;
+        if (dist >= length) return 1.0;
+
+        for (double t = 0.0; t < 1.0; t += t_step) {
+            int i = getIndex(t), iNext = getIndex(t + t_step);
+            if (dist >= distance[i] && dist < distance[iNext]) {
+                double frac = (dist - distance[i]) / (distance[iNext] - distance[i]);
+                return t + frac * t_step;
             }
         }
-        return -1.0;
+
+        return 1.0;
     }
 
     /**
@@ -75,15 +80,13 @@ public class Bezier {
      * @return estimated distance
      */
     public double getDistance(Point p) {
+        int bestIndex = 0;
         double minDist = p.distance(bezier[0]);
-
-        for (Point bez : bezier) {
-            if (p.distance(bez) < minDist) {
-                minDist = p.distance(bez);
-            }
+        for (int i = 1; i < bezier.length; i++) {
+            double d = p.distance(bezier[i]);
+            if (d < minDist) { minDist = d; bestIndex = i; }
         }
-
-        return minDist;
+        return distance[bestIndex];
     }
 
     public Point calculatePoint(double t) {
@@ -140,7 +143,7 @@ public class Bezier {
     }
 
     public double calculateRadius(double t) {
-        int index = (int) Math.round(t * t_step);
+        int index = (int) Math.round(t / t_step);
 
         Point deriv = derivative[index];
         Point concavity = calculateConcavity(t);

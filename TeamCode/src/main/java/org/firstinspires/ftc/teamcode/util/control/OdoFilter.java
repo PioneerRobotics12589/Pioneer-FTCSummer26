@@ -8,7 +8,6 @@ public class OdoFilter {
     private final double maxAcceleration;
     private double lastPinpointPos, lastOTOSPos;
     private double position;
-    private long lastTime;
 
     public OdoFilter(double alpha, double position, double maxAccel) {
         this.baseAlpha = alpha;
@@ -17,8 +16,6 @@ public class OdoFilter {
         this.position = position;
         this.lastPinpointPos = position;
         this.lastOTOSPos = position;
-
-        this.lastTime = System.nanoTime();
     }
 
     public void setPosition(double position) {
@@ -28,9 +25,6 @@ public class OdoFilter {
     }
 
     public double run(double nextPinpointPos, double pinpointAccel, double nextOTOSPos) {
-        long currentTime = System.nanoTime();
-
-        double dt = (currentTime - lastTime) / (10e9);
 
         // Changes in position for each sensor
         double delta_pinpoint = nextPinpointPos - lastPinpointPos;
@@ -43,7 +37,8 @@ public class OdoFilter {
 
         position += delta_fused; // Add fused change in position
 
-        lastTime = currentTime;
+        lastPinpointPos = nextPinpointPos;
+        lastOTOSPos = nextOTOSPos;
 
         return position;
     }

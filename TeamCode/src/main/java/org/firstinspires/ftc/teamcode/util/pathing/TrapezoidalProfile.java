@@ -21,7 +21,10 @@ public class TrapezoidalProfile {
     }
 
     public Profile get(double t) {
-        return profiles[(int) Math.round(t * t_step)];
+        int index = (int) Math.round(t / t_step);
+        index = Math.max(0, Math.min(index, profiles.length - 1));
+
+        return profiles[index];
     }
 
     public Profile calculate(Trajectory trajectory, double t, double moveSpeed) {
@@ -70,8 +73,8 @@ public class TrapezoidalProfile {
 
         profile.velocity.x = transVel * Math.cos(direction);
         profile.velocity.y = transVel * Math.sin(direction);
-        profile.acceleration.x = transAccel * Math.sin(direction);
-        profile.acceleration.y = transAccel * Math.cos(direction);
+        profile.acceleration.x = transAccel * Math.cos(direction);
+        profile.acceleration.y = transAccel * Math.sin(direction);
 
         return profile;
     }

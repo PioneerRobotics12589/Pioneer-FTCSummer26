@@ -65,8 +65,11 @@ public class OpticalFlowSubsystem extends SubsystemBase {
         otos.getPosVelAcc(pose2D, vel2D, acc2D);
 
         pose = Pose.toPose(pose2D);
+        pose.x = -pose.x;
         velocity = Pose.toPose(vel2D);
+        velocity.x = -velocity.x;
         acceleration = Pose.toPose(acc2D);
+        acceleration.x = -acceleration.x;
 
         lastUpdate = System.nanoTime();
     }
@@ -85,5 +88,9 @@ public class OpticalFlowSubsystem extends SubsystemBase {
 
     public long getLastUpdateNano() {
         return lastUpdate;
+    }
+
+    public SparkFunOTOS getOTOS() {
+        return otos;
     }
 }

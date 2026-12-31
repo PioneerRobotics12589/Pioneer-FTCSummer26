@@ -100,4 +100,7 @@ public class PinpointSubsystem extends SubsystemBase {
     public long getLastUpdateNano() {
         return lastTime;
     }
+    public GoBildaPinpointDriver getPinpoint() {
+        return pinpoint;
+    }
 }

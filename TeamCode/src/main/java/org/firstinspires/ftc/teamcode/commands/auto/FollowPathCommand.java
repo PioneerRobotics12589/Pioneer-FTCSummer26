@@ -1,10 +1,9 @@
 package org.firstinspires.ftc.teamcode.commands.auto;
 
 import com.arcrobotics.ftclib.command.CommandBase;
-import com.arcrobotics.ftclib.trajectory.Trajectory;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.subsystems.MecanumDriveSubsystem;
+import org.firstinspires.ftc.teamcode.subsystems.drive.MecanumDriveSubsystem;
 import org.firstinspires.ftc.teamcode.subsystems.OdometrySubsystem;
 import org.firstinspires.ftc.teamcode.util.control.Feedforward;
 import org.firstinspires.ftc.teamcode.util.control.PID;
@@ -90,15 +89,15 @@ public class FollowPathCommand extends CommandBase {
         Pose robotCentricVel = odometry.fieldToRobotCentric(profile.velocity);
         Pose robotCentricAccel = odometry.fieldToRobotCentric(profile.acceleration);
 
-        Pose robotCentricDistance = odometry.fieldToRobotCentric(currentPosition.sub(targetPose));
+        Pose robotCentricDistance = odometry.fieldToRobotCentric(targetPose.sub(currentPosition));
 
         double move = movePID.run(robotCentricDistance.x) + moveFF.run(robotCentricVel.x, robotCentricAccel.x);
         double strafe = strafePID.run(robotCentricDistance.y) + strafeFF.run(robotCentricVel.y, robotCentricAccel.y);
 
         double normalizedHeading = AngleUnit.normalizeRadians(currentPosition.heading);
-        double headingError = Math.abs(targetPose.heading - normalizedHeading) < Math.abs(targetPose.heading - normalizedHeading - 2*Math.PI) ? targetPose.heading - normalizedHeading : targetPose.heading - normalizedHeading - 2*Math.PI;
+        double headingError = AngleUnit.normalizeRadians(targetPose.heading - currentPosition.heading);
 
-        // turn power only uses
+        // turn power only uses PID
         double turn = turnPID.run(headingError);
 
         driveSubsystem.drive(move, turn, strafe);

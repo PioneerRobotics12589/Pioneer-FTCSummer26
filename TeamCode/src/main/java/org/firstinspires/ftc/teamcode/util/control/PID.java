@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.util.control;
 
 public class PID {
-    private final double kp, ki, kd;
+    private double kp, ki, kd;
     private final double max_value;
     private double lastError;
     private double integral;
@@ -29,7 +29,7 @@ public class PID {
     
     public double run(double measured, double target) {
         long thisTime = System.nanoTime();
-        double dt = ((thisTime - lastTime) / (10e9));
+        double dt = ((thisTime - lastTime) / (1e9));
         
         double error = target - measured;
         
@@ -51,7 +51,7 @@ public class PID {
 
     public double run(double error) {
         long thisTime = System.nanoTime();
-        double dt = ((thisTime - lastTime) / (10e9));
+        double dt = ((thisTime - lastTime) / (1e9));
 
         double proportional = kp * error;
         integral += ki * error * dt;
@@ -67,5 +67,17 @@ public class PID {
         lastTime = thisTime;
 
         return pid;
+    }
+
+    public void updateGains(double kp, double ki, double kd) {
+        this.kp = kp;
+        this.ki = ki;
+        this.kd = kd;
+    }
+
+    public void reset() {
+        this.integral = 0;
+        this.lastError = 0;
+        this.lastTime = System.nanoTime();
     }
 }

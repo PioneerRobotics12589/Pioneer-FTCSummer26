@@ -36,7 +36,9 @@ public class LocalizationTest extends OpMode {
     @Override
     public void loop() {
         CommandScheduler.getInstance().run();
+        odo.update();
         odo.displaySensorData();
+        odo.displayOffsets();
         if (gamepad1.cross) {
             odo.setPosition(new Pose(0, 0, 0));
         }
@@ -46,8 +48,7 @@ public class LocalizationTest extends OpMode {
 
 
         TelemetrySubsystem.addLine("");
-        TelemetrySubsystem.addData("Max Velocity:",      maxVelocity);
-        TelemetrySubsystem.addData("Max Acceleration: ", maxAcceleration);
+        TelemetrySubsystem.updateTelemetry();
     }
 
     @Override

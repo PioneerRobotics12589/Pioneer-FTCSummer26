@@ -75,6 +75,30 @@ public class Pose {
         return new Pose(x - x_, y - y_, heading - h_);
     }
 
+    public Pose mul(Pose other) {
+        return new Pose(x * other.x, y * other.y, heading * other.heading);
+    }
+
+    public Pose mul(double x_, double y_, double h_) {
+        return new Pose(x * x_, y * y_, heading * h_);
+    }
+
+    public Pose mul(double m) {
+        return new Pose(x*m, y*m, heading*m);
+    }
+
+    public Pose div(Pose other) {
+        return new Pose(x / other.x, y / other.y, heading / other.heading);
+    }
+
+    public Pose div(double x_, double y_, double h_) {
+        return new Pose(x / x_, y / y_, heading / h_);
+    }
+
+    public static double dist(Pose current, Point other) {
+        return Math.sqrt((current.x - other.x)*(current.x - other.x) + (current.y - other.y)*(current.y - other.y));
+    }
+
     public static Pose max(Pose current, Pose other) {
         return new Pose(Math.max(current.x, other.x), Math.max(current.y, other.y), Math.max(current.heading, other.heading)); // Watch out for the heading call in case it is unnormalized
     }
